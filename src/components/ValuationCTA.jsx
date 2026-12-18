@@ -24,7 +24,7 @@ export default function ValuationCTA() {
             
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full gold-bg text-[#071B35] text-xs font-extrabold uppercase tracking-widest shadow-lg">
               <Award className="w-4 h-4" />
-              Instant & No-Obligation Service
+              Free & No-Obligation Service
             </div>
 
             <h2 className="font-serif-luxury text-[26px] min-[375px]:text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight">
@@ -38,7 +38,7 @@ export default function ValuationCTA() {
             {/* Quick Benefits Pills */}
             <div className="flex flex-wrap items-center justify-center gap-6 py-2 text-xs text-slate-300 font-medium">
               <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#D4A44A]" /> Takes under 60 seconds
+                <Clock className="w-4 h-4 text-[#D4A44A]" /> Quick to book online
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[#D4A44A]" /> Local Birmingham experts
@@ -51,12 +51,12 @@ export default function ValuationCTA() {
             {/* Action Area: External Valuation Link */}
             <div className="pt-4">
               <a
-                href="https://valuation.fkandcoestate.com/"
+                href="https://sell.fkandcoestate.com/#book"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-4 sm:px-10 sm:py-5 rounded-full gold-bg gold-bg-hover text-[#071B35] font-extrabold text-sm sm:text-base tracking-wide shadow-2xl shadow-[#D4A44A]/30 hover:scale-105 active:scale-95 transition-all duration-300 inline-flex items-center justify-center gap-3 cursor-pointer group"
               >
-                <span>Free Instant Online Valuation in 60 Seconds</span>
+                <span>Book a Valuation</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>

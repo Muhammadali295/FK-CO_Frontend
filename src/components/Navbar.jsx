@@ -103,25 +103,25 @@ export default function Navbar() {
 
             {/* Updated Desktop Button */}
             <a
-              href="https://valuation.fkandcoestate.com/"
+              href="https://sell.fkandcoestate.com/#book"
               target="_blank"
               rel="noopener noreferrer"
               className="gold-bg gold-bg-hover text-[#071B35] px-5 py-2.5 rounded-full font-semibold text-sm tracking-wide shadow-lg shadow-[#D4A44A]/20 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 cursor-pointer"
             >
               <Award className="w-4 h-4" />
-              <span>Free Instant Valuation</span>
+              <span>Book a Valuation</span>
             </a>
           </div>
 
           <div className="flex lg:hidden items-center gap-3">
             {/* Updated Tablet Button */}
             <a
-              href="https://valuation.fkandcoestate.com/"
+              href="https://sell.fkandcoestate.com/#book"
               target="_blank"
               rel="noopener noreferrer"
               className="gold-bg text-[#071B35] px-3 py-1.5 rounded-full text-xs font-bold hidden sm:block lg:hidden"
             >
-              Valuation
+              Book a Valuation
             </a>
 
             <button
@@ -174,14 +174,14 @@ export default function Navbar() {
 
                 {/* Updated Mobile Menu Button */}
                 <a
-                  href="https://valuation.fkandcoestate.com/"
+                  href="https://sell.fkandcoestate.com/#book"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full gold-bg text-[#071B35] font-semibold py-3 rounded-xl shadow-lg text-sm flex items-center justify-center gap-2"
                 >
                   <Award className="w-4 h-4" />
-                  <span>Free Instant Valuation</span>
+                  <span>Book a Valuation</span>
                 </a>
               </div>
             </div>

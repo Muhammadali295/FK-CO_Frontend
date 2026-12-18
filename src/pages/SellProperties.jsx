@@ -366,14 +366,14 @@ export default function SellProperties() {
               <Phone className="w-4 h-4" />
               Speak to an Expert
             </a> */}
-             <a
-              href="https://valuation.fkandcoestate.com/"
+            <a
+              href="https://sell.fkandcoestate.com/#book"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 rounded-xl gold-bg text-[#071B35] font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#D4A44A]/30 hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2"
             >
               <Award className="w-4 h-4" />
-              Get Free Instant Valuation In 60 Seconds
+              Book a Valuation
             </a>
           </motion.div>
 
@@ -414,7 +414,7 @@ export default function SellProperties() {
               Request a <span className="gold-text">Free Sell Valuation</span>
             </h2>
             <p className="mt-4 text-slate-300 text-base max-w-xl mx-auto">
-              Find out how much your property is worth in 60 seconds with our instant online valuation tool.
+              Book a free, no-obligation in-person valuation with our local Birmingham property experts.
             </p>
           </FadeInUp>
 
@@ -428,17 +428,17 @@ export default function SellProperties() {
             <div className="w-16 h-16 rounded-full bg-[#D4A44A]/10 flex items-center justify-center mb-6">
               <Award className="w-8 h-8 text-[#D4A44A]" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-serif-luxury text-white font-bold mb-4">Instant Property Valuation</h3>
+            <h3 className="text-2xl sm:text-3xl font-serif-luxury text-white font-bold mb-4">Free Property Valuation</h3>
             <p className="text-slate-300 max-w-md mx-auto mb-8 text-sm sm:text-base">
-              Get an immediate estimate of your home's current market value based on live data and recent sales in your area.
+              Schedule a convenient in-person visit to get an accurate market valuation based on live data and recent sales in your area.
             </p>
             <a
-              href="https://valuation.fkandcoestate.com/"
+              href="https://sell.fkandcoestate.com/#book"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-10 py-5 rounded-full gold-bg text-[#071B35] font-extrabold text-sm uppercase tracking-wider shadow-xl shadow-[#D4A44A]/30 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3"
             >
-              Start Free Valuation
+              Book a Valuation
               <ArrowRight className="w-5 h-5" />
             </a>
           </motion.div>
@@ -653,13 +653,13 @@ export default function SellProperties() {
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="https://valuation.fkandcoestate.com/"
+                href="https://sell.fkandcoestate.com/#book"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 rounded-xl gold-bg text-[#071B35] font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#D4A44A]/30 hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <Award className="w-4 h-4" />
-                Book Free Valuation
+                Book a Valuation
               </a>
               <a
                 href="tel:+441216306776"

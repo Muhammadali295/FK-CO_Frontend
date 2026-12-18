@@ -78,13 +78,13 @@ export default function Hero({ onExploreClick }) {
 
           {/* Updated Valuation Link */}
           <a
-            href="https://valuation.fkandcoestate.com/"
+            href="https://sell.fkandcoestate.com/#book"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-8 py-4 rounded-full gold-bg gold-bg-hover text-[#071B35] font-bold text-base shadow-xl shadow-[#D4A44A]/25 transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer group"
           >
             <Award className="w-5 h-5" />
-            <span>Get Free Instant Valuation In 60 Seconds</span>
+            <span>Book a Valuation</span>
           </a>
         </motion.div>
 

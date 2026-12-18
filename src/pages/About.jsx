@@ -237,12 +237,12 @@ export default function About() {
               Team
             </button>
             <a
-              href="https://valuation.fkandcoestate.com/"
+              href="https://sell.fkandcoestate.com/#book"
               target="_blank"
               rel="noopener noreferrer"
               className="px-7 py-4 rounded-full gold-bg gold-bg-hover text-[#071B35] font-bold inline-flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-5 h-5" /> Get Free Instant Valuation In 60 Seconds
+              <Sparkles className="w-5 h-5" /> Book a Valuation
             </a>
           </div>
         </motion.div>
@@ -506,13 +506,13 @@ export default function About() {
                   <Link to="/contact">Contact Us</Link>
                 </button>
                 <a
-                  href="https://valuation.fkandcoestate.com/"
+                  href="https://sell.fkandcoestate.com/#book"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-7 py-4 rounded-full gold-bg gold-bg-hover text-[#071B35] font-bold inline-flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-5 h-5" />
-                  Get Free Instant Valuation In 60 Seconds
+                  Book a Valuation
                 </a>
               </div>
             </div>

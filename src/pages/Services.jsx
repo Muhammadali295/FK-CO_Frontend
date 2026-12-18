@@ -78,12 +78,12 @@ export default function Services() {
               <MessageCircle className="w-5 h-5 text-[#D4A44A]" /> Contact Our Team
             </button>
             <a
-              href="https://valuation.fkandcoestate.com/"
+              href="https://sell.fkandcoestate.com/#book"
               target="_blank"
               rel="noopener noreferrer"
               className="px-7 py-4 rounded-full gold-bg gold-bg-hover text-[#071B35] font-bold shadow-xl shadow-[#D4A44A]/20 inline-flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-5 h-5" /> Get Free Instant Valuation In 60 Seconds
+              <Sparkles className="w-5 h-5" /> Book a Valuation
             </a>
           </div>
         </motion.div>
@@ -185,12 +185,12 @@ export default function Services() {
               <h2 className="mt-4 font-serif-luxury text-3xl sm:text-5xl font-bold text-white">Let's Discuss Your <span className="gold-text">Property Goals</span></h2>
               <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
                 <a
-                  href="https://valuation.fkandcoestate.com/"
+                  href="https://sell.fkandcoestate.com/#book"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-7 py-4 rounded-full gold-bg gold-bg-hover text-[#071B35] font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <Sparkles className="w-5 h-5" /> Get Free Instant Valuation In 60 Seconds
+                  <Sparkles className="w-5 h-5" /> Book a Valuation
                 </a>
                 <button onClick={scrollToContact} className="px-7 py-4 rounded-full border border-white/20 text-white font-semibold hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2">
                   <Phone className="w-5 h-5 text-[#D4A44A]" /> Contact FK&CO
