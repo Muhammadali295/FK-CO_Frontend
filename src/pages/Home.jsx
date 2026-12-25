@@ -7,6 +7,7 @@ import WhyChooseUs from '../components/WhyChooseUs';
 import LandlordSection from '../components/LandlordSection';
 import Testimonials from '../components/Testimonials';
 import ValuationCTA from '../components/ValuationCTA';
+import FeesAndFAQs from '../components/FeesAndFAQs';
 import rightmoveLogo from '../assets/Rightmove.png';
 import zooplaLogo from '../assets/Onthemarket.png';
 
@@ -102,6 +103,8 @@ export default function Home() {
       <ValuationCTA onOpenValuationModal={onOpenValuationModal} />
 
       <Testimonials />
+
+      <FeesAndFAQs />
     </>
   );
 }

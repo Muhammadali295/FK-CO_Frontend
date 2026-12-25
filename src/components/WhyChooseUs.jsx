@@ -1,32 +1,62 @@
 // src/components/WhyChooseUs.jsx
 import React, { useState } from 'react';
-import { Globe, Camera, UserCheck, Compass, ShieldCheck, Sparkles, CheckCircle2, Send, Mail, Phone, User, MessageSquare } from 'lucide-react';
+import {
+  UserCheck,
+  ShieldCheck,
+  MapPin,
+  Camera,
+  Sparkles,
+  CheckCircle2,
+  Send,
+  Mail,
+  Phone,
+  User,
+  MessageSquare,
+} from 'lucide-react';
 import { motion } from 'framer-motion';
-import { WHY_CHOOSE_US_DATA } from '../data/properties';
 import { supabase } from '../supabaseClient';
-import StatsSection from './StatsSection';
+
+const SELL_REASONS = [
+  {
+    number: '01',
+    title: 'One person, start to finish',
+    description:
+      "You're never passed around a branch. Faisal values your home, markets it, handles viewings and answers his phone when you ring.",
+    icon: UserCheck,
+  },
+  {
+    number: '02',
+    title: 'An honest price, every time',
+    description:
+      "We won't inflate a valuation to win your instruction. You get the figure we believe we can sell at, and the evidence for it.",
+    icon: ShieldCheck,
+  },
+  {
+    number: '03',
+    title: 'Proper local knowledge',
+    description:
+      'Faisal has worked these streets for 6 years and owns property here himself. He knows what buyers pay for, road by road.',
+    icon: MapPin,
+  },
+  {
+    number: '04',
+    title: 'Marketing that does your home justice',
+    description:
+      '4K photography, 3D tours and drone footage, so your home stands out from the listings around it.',
+    icon: Camera,
+  },
+];
 
 export default function WhyChooseUs() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-
-  const getIcon = (name) => {
-    switch (name) {
-      case 'Globe': return <Globe className="w-5 h-5 text-[#D4A44A]" />;
-      case 'Camera': return <Camera className="w-5 h-5 text-[#D4A44A]" />;
-      case 'UserCheck': return <UserCheck className="w-5 h-5 text-[#D4A44A]" />;
-      case 'Compass': return <Compass className="w-5 h-5 text-[#D4A44A]" />;
-      case 'ShieldCheck': return <ShieldCheck className="w-5 h-5 text-[#D4A44A]" />;
-      default: return <Sparkles className="w-5 h-5 text-[#D4A44A]" />;
-    }
-  };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -38,17 +68,15 @@ export default function WhyChooseUs() {
     setError('');
 
     try {
-      const { error: dbError } = await supabase
-        .from('contacts')
-        .insert([
-          {
-            full_name: formData.name,
-            email: formData.email,
-            phone: formData.phone,
-            message: formData.message,
-            created_at: new Date().toISOString()
-          }
-        ]);
+      const { error: dbError } = await supabase.from('contacts').insert([
+        {
+          full_name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          created_at: new Date().toISOString(),
+        },
+      ]);
 
       if (dbError) throw dbError;
 
@@ -67,92 +95,93 @@ export default function WhyChooseUs() {
       className="py-16 sm:py-24 relative overflow-hidden bg-[#051329]/90"
     >
       {/* Background Glows */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#D4A44A]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-900/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-0 w-72 h-72 sm:w-80 sm:h-80 bg-[#D4A44A]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-blue-900/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-[#D4A44A]/30 text-[#D4A44A] text-xs font-semibold uppercase tracking-widest mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            The FK&CO Difference
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-[#D4A44A]/30 text-[#D4A44A] text-[10px] sm:text-xs font-semibold uppercase tracking-widest mb-4">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            Why Choose FK&amp;Co
           </div>
           <h2 className="font-serif-luxury text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Why Clients <span className="gold-text">Choose FK&CO</span>
+            Why Clients <span className="gold-text">Choose FK&amp;CO</span>
           </h2>
           <p className="mt-4 text-slate-300 text-sm sm:text-base font-light leading-relaxed">
-            We combine high-street personal relationship management with modern
-            digital marketing to maximize property values across Birmingham.
+            Selling or letting your home is a big moment, so we keep it simple:
+            a warm welcome, straight answers and someone you can always get hold
+            of.
           </p>
         </div>
 
-        {/* SINGLE BIG CONTAINER CARD */}
+        {/* Single Big Container Card */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5 }}
-          className="glass-card p-6 sm:p-10 rounded-3xl relative border border-[#D4A44A]/30 bg-gradient-to-br from-[#071B35]/95 via-[#0a2345]/90 to-[#071B35]/95 shadow-2xl"
+          className="glass-card p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl relative border border-[#D4A44A]/30 bg-gradient-to-br from-[#071B35]/95 via-[#0a2345]/90 to-[#071B35]/95 shadow-2xl"
         >
-          {/* Card Header - Only About Us */}
-          <div className="pb-6 border-b border-white/10 mb-8">
+          {/* Card Header - About Us */}
+          <div className="pb-6 border-b border-white/10 mb-6 sm:mb-8">
             <h3 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-white">
-              About Us 
+              About Us
             </h3>
-
-            <p>
-                            FK&Co Estate provides personal, professional estate and
-              letting services focused on Sales, Lettings and Property
-              Management. They treat every property as their own, combining
-              honest advice, modern marketing and local expertise to achieve the
-              best possible results. Whether selling a home or managing a rental
-              portfolio, their priority is protecting your property, maximising
-              its potential and giving you peace of mind.
+            <p className="mt-3 text-slate-300 text-sm sm:text-base font-light leading-relaxed max-w-4xl">
+              FK&amp;Co is a local, independent estate agency looking after home
+              movers and landlords across East Birmingham and Solihull. We know
+              the roads, the schools and what buyers round here are really
+              looking for. Whether you&apos;re selling, letting or need someone
+              reliable to manage your property, you deal directly with Faisal —
+              with plain English, no jargon and no hard sell.
             </p>
           </div>
 
-          {/* Flex Column on Mobile, Grid on Desktop */}
-          <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 items-start">
-            {/* 1. Features (Order 1 on Mobile & Desktop) */}
-            <div className="order-1 lg:order-1 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 w-full">
-              {WHY_CHOOSE_US_DATA.map((item) => (
+          {/* Features (Left) + Contact Form (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            {/* 4 Reasons Grid */}
+            <div className="lg:col-span-7 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              {SELL_REASONS.map(({ number, title, description, icon: Icon }) => (
                 <div
-                  key={item.id}
-                  className="p-5 rounded-2xl bg-[#051329]/60 border border-white/5 hover:border-[#D4A44A]/40 transition-all duration-300 group"
+                  key={number}
+                  className="p-4 sm:p-5 rounded-2xl bg-[#051329]/60 border border-white/10 hover:border-[#D4A44A]/40 transition-all duration-300 group flex flex-col"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#071B35] border border-[#D4A44A]/30 flex items-center justify-center mb-3 group-hover:border-[#D4A44A] transition-all">
-                    {getIcon(item.iconName)}
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#071B35] border border-[#D4A44A]/30 flex items-center justify-center group-hover:border-[#D4A44A] transition-all shrink-0">
+                      <Icon className="w-5 h-5 text-[#D4A44A]" />
+                    </div>
+                    <span className="font-serif-luxury text-sm font-bold text-[#D4A44A]/70">
+                      {number}
+                    </span>
                   </div>
-                  <h4 className="font-serif-luxury text-base font-bold text-white group-hover:text-[#D4A44A] transition-colors mb-2">
-                    {item.title}
+                  <h4 className="font-serif-luxury text-base font-bold text-white group-hover:text-[#D4A44A] transition-colors mb-2 leading-snug">
+                    {title}
                   </h4>
-                  <p className="text-slate-300 text-xs font-light leading-relaxed">
-                    {item.description}
+                  <p className="text-slate-300 text-xs sm:text-[13px] font-light leading-relaxed">
+                    {description}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* 2. Stats Section (Order 2 on Mobile, Order 3 on Desktop) */}
-            {/* <div className="order-2 lg:order-3 lg:col-span-12 w-full">
-              <StatsSection />
-            </div> */}
-
-            {/* 3. Integrated Contact Form (Order 3 on Mobile [Bottom], Order 2 on Desktop [Right]) */}
+            {/* Integrated Contact Form */}
             <div
               id="contact"
-              className="order-3 lg:order-2 lg:col-span-5 scroll-mt-28 w-full"
+              className="lg:col-span-5 min-w-0 scroll-mt-28 w-full"
             >
-              <div className="p-6 sm:p-7 rounded-2xl bg-[#051329]/80 border border-[#D4A44A]/30 shadow-xl">
+              <div className="p-5 sm:p-7 rounded-2xl bg-[#051329]/80 border border-[#D4A44A]/30 shadow-xl">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gold-bg text-[#071B35] text-[10px] font-extrabold uppercase tracking-widest mb-3">
-                  <Mail className="w-3 h-3" /> Get In Touch
+                  <Mail className="w-3 h-3 shrink-0" />
+                  Get In Touch
                 </div>
-                <h4 className="font-serif-luxury text-xl sm:text-2xl font-bold text-white mb-2">
-                  Contact FK&CO Estate
+                <h4 className="font-serif-luxury text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">
+                  Contact FK&amp;Co Estate
                 </h4>
-                <p className="text-slate-300 text-xs font-light leading-relaxed mb-5">
-                  Have a query regarding property advisory or investments? Leave
-                  your details and our senior team will get back to you.
+                <p className="text-slate-300 text-xs sm:text-[13px] font-light leading-relaxed mb-5">
+                  Have a question about selling, letting or managing a property?
+                  Leave your details and Faisal will get back to you within one
+                  working day.
                 </p>
 
                 {submitted ? (
@@ -162,11 +191,12 @@ export default function WhyChooseUs() {
                       Message Sent!
                     </h5>
                     <p className="text-slate-300 text-xs mt-1">
-                      We will contact you shortly.
+                      Faisal will get back to you within one working day.
                     </p>
                     <button
+                      type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-3 text-[11px] text-[#D4A44A] underline font-medium hover:text-white"
+                      className="mt-3 text-xs text-[#D4A44A] underline font-medium hover:text-white cursor-pointer"
                     >
                       Send another message
                     </button>
@@ -174,76 +204,88 @@ export default function WhyChooseUs() {
                 ) : (
                   <form onSubmit={handleContactSubmit} className="space-y-3">
                     {error && (
-                      <p className="text-red-400 text-xs bg-red-500/10 p-2 rounded border border-red-500/20">
+                      <p className="text-red-400 text-xs bg-red-500/10 p-2.5 rounded-lg border border-red-500/20 break-words">
                         {error}
                       </p>
                     )}
 
                     <div className="relative">
-                      <User className="w-4 h-4 text-[#D4A44A]/70 absolute left-3 top-3" />
+                      <User className="w-4 h-4 text-[#D4A44A]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         name="name"
+                        autoComplete="name"
+                        aria-label="Your Full Name"
                         required
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Your Full Name"
-                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-9 pr-3 py-2.5 rounded-xl text-xs outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500"
+                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-10 pr-3.5 py-3 rounded-xl text-base sm:text-sm outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500"
                       />
                     </div>
 
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-[#D4A44A]/70 absolute left-3 top-3" />
+                      <Mail className="w-4 h-4 text-[#D4A44A]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="email"
                         name="email"
+                        autoComplete="email"
+                        aria-label="Email Address"
                         required
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="Email Address"
-                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-9 pr-3 py-2.5 rounded-xl text-xs outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500"
+                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-10 pr-3.5 py-3 rounded-xl text-base sm:text-sm outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500"
                       />
                     </div>
 
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-[#D4A44A]/70 absolute left-3 top-3" />
+                      <Phone className="w-4 h-4 text-[#D4A44A]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        aria-label="Phone Number"
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="Phone Number (Optional)"
-                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-9 pr-3 py-2.5 rounded-xl text-xs outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500"
+                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-10 pr-3.5 py-3 rounded-xl text-base sm:text-sm outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500"
                       />
                     </div>
 
                     <div className="relative">
-                      <MessageSquare className="w-4 h-4 text-[#D4A44A]/70 absolute left-3 top-3" />
+                      <MessageSquare className="w-4 h-4 text-[#D4A44A]/70 absolute left-3.5 top-3.5 pointer-events-none" />
                       <textarea
                         name="message"
+                        aria-label="Your Message"
                         required
                         rows="3"
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="How can we assist you today?"
-                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-9 pr-3 py-2.5 rounded-xl text-xs outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500 resize-none"
-                      ></textarea>
+                        className="w-full bg-[#071B35]/80 border border-white/10 text-white pl-10 pr-3.5 py-3 rounded-xl text-base sm:text-sm outline-none focus:border-[#D4A44A] transition placeholder:text-slate-500 resize-none"
+                      />
                     </div>
 
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-3 rounded-xl gold-bg gold-bg-hover text-[#071B35] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#D4A44A]/20 cursor-pointer flex items-center justify-center gap-2 transition disabled:opacity-50"
+                      className="w-full py-3.5 min-h-[44px] rounded-xl gold-bg gold-bg-hover text-[#071B35] font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#D4A44A]/20 cursor-pointer flex items-center justify-center gap-2 transition disabled:opacity-50"
                     >
                       {loading ? (
-                        "Sending..."
+                        'Sending...'
                       ) : (
                         <>
                           <span>Submit Inquiry</span>
-                          <Send className="w-3.5 h-3.5" />
+                          <Send className="w-3.5 h-3.5 shrink-0" />
                         </>
                       )}
                     </button>
+
+                    <p className="text-[11px] text-slate-400 text-center pt-1 leading-relaxed">
+                      Your details go to Faisal only and are never sold or
+                      shared.
+                    </p>
                   </form>
                 )}
               </div>
